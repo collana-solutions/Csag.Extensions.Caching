@@ -53,7 +53,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           global-json-file: global.json
 
@@ -121,7 +121,7 @@ jobs:
       - name: Generate App Token
         if: inputs.dry-run != true
         id: app-token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ secrets.CHANGESETS_BOT_CLIENT_ID }}
           private-key: ${{ secrets.CHANGESETS_BOT_PRIVATE_KEY }}
@@ -131,7 +131,7 @@ jobs:
       # With no changed file there is no diff, and the action opens no PR.
       - name: Create Pull Request
         if: inputs.dry-run != true
-        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
           token: ${{ steps.app-token.outputs.token }}
           branch: chore/refresh-lockfiles
